@@ -86,6 +86,12 @@ test('match URLs in text', t => {
 	], fixture.match(urlRegex()));
 });
 
+test('stop before malformed percent-encoding', t => {
+	const fixture = 'http://example.com/).{%';
+
+	t.deepEqual(fixture.match(urlRegex()), ['http://example.com/).{']);
+});
+
 test('do not match URLs', t => {
 	const fixtures = [
 		'http://',
